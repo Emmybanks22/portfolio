@@ -1,59 +1,107 @@
-import { AppBar, Toolbar, Typography, Button, IconButton } from "@mui/material";
-import { useContext } from "react";
-import { ColorModeContext } from "../App";
+import { useState } from "react";
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  Button,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  Box,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
 import Brightness4Icon from "@mui/icons-material/Brightness4";
+import Brightness7Icon from "@mui/icons-material/Brightness7";
 
-export default function Navbar() {
-  const colorMode = useContext(ColorModeContext);
+const navItems = ["About", "Skills", "Projects", "Contact"];
+
+export default function Navbar({ darkMode, setDarkMode }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen);
+  };
 
   return (
-    <AppBar position="sticky" color="default" elevation={1}>
-      <Toolbar sx={{ justifyContent: "space-between" }}>
-        <Typography variant="h6">Ewi Emmanuel</Typography>
-        <div>
-          <Button href="#about">About</Button>
-          <Button href="#skills">Skills</Button>
-          <Button href="#projects">Projects</Button>
-          <Button href="#contact">Contact</Button>
-          <IconButton onClick={colorMode.toggleColorMode}>
-            <Brightness4Icon />
+    <>
+      <AppBar
+        position="fixed"
+        sx={{
+          backgroundColor: darkMode ? "#0f172a" : "#ffffff",
+          color: darkMode ? "#ffffff" : "#0f172a",
+          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+        }}
+      >
+        <Toolbar>
+          <Typography
+            variant="h6"
+            sx={{ flexGrow: 1, fontWeight: "bold" }}
+          >
+            Emmanuel Ewi
+          </Typography>
+
+          {/* Desktop Menu */}
+          <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
+            {navItems.map((item) => (
+              <Button
+                key={item}
+                color="inherit"
+                href={`#${item.toLowerCase()}`}
+              >
+                {item}
+              </Button>
+            ))}
+
+            <IconButton onClick={() => setDarkMode(!darkMode)} color="inherit">
+              {darkMode ? <Brightness7Icon /> : <Brightness4Icon />}
+            </IconButton>
+          </Box>
+
+          {/* Mobile Menu Icon */}
+          <IconButton
+            sx={{ display: { md: "none" } }}
+            color="inherit"
+            edge="end"
+            onClick={handleDrawerToggle}
+          >
+            <MenuIcon />
           </IconButton>
-        </div>
-      </Toolbar>
-    </AppBar>
+        </Toolbar>
+      </AppBar>
+
+      {/* Mobile Drawer */}
+      <Drawer
+        anchor="right"
+        open={mobileOpen}
+        onClose={handleDrawerToggle}
+      >
+        <Box
+          sx={{ width: 250, p: 2 }}
+          role="presentation"
+          onClick={handleDrawerToggle}
+        >
+          <List>
+            {navItems.map((item) => (
+              <ListItem
+                button
+                key={item}
+                component="a"
+                href={`#${item.toLowerCase()}`}
+              >
+                <ListItemText primary={item} />
+              </ListItem>
+            ))}
+
+            <ListItem button onClick={() => setDarkMode(!darkMode)}>
+              <ListItemText
+                primary={darkMode ? "Light Mode" : "Dark Mode"}
+              />
+            </ListItem>
+          </List>
+        </Box>
+      </Drawer>
+    </>
   );
 }
-
-// export default function Navbar({ darkMode, setDarkMode }) {
-//   return (
-//     <nav className="flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800">
-//       <h1 className="text-xl font-bold">Emmanuel</h1>
-//       <div className="flex items-center gap-6 text-sm">
-//         <a href="#about" className="hover:text-blue-500">About</a>
-//         <a href="#skills" className="hover:text-blue-500">Skills</a>
-//         <a href="#projects" className="hover:text-blue-500">Projects</a>
-//         <a href="#contact" className="hover:text-blue-500">Contact</a>
-//         <button
-//           onClick={() => setDarkMode(!darkMode)}
-//           className="border px-3 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-//         >
-//           {darkMode ? "🌙" : "☀️"}
-//         </button>
-//       </div>
-//     </nav>
-//   );
-// }
-
-// // export default function Navbar() {
-// //   return (
-// //     <nav style={{ padding: "1rem", display: "flex", justifyContent: "space-between" }}>
-// //       <h2>Emmanuel</h2>
-// //       <div>
-// //         <a href="#about" style={{ margin: "0 10px" }}>About</a>
-// //         <a href="#skills" style={{ margin: "0 10px" }}>Skills</a>
-// //         <a href="#projects" style={{ margin: "0 10px" }}>Projects</a>
-// //         <a href="#contact" style={{ margin: "0 10px" }}>Contact</a>
-// //       </div>
-// //     </nav>
-// //   );
-// // }

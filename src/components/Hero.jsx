@@ -6,7 +6,7 @@ export default function Hero() {
     <Container sx={{ py: 12, textAlign: "center" }}>
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         <Typography variant="h3" fontWeight="bold" gutterBottom>
-          Hi, I'm <span style={{ color: "#1976d2" }}>Emmanuel</span>
+          Hi, I'm <span style={{ color: "#1976d2" }}>Ewi Emmanuel</span>
         </Typography>
         <Typography variant="h6" color="text.secondary" maxWidth="sm" mx="auto">
           Frontend Developer specializing in building modern, responsive web applications using React and Material UI.
