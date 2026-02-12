@@ -1,35 +1,60 @@
+import { Container, Typography, Card, CardContent, CardActions, Button, Grid } from "@mui/material";
+import { motion } from "framer-motion";
+
 const projects = [
   {
-    name: "Plutospace",
-    description: "A responsive platform built with React for managing user interactions and content.",
-    tech: "React, MUI, CSS",
-    live: "#",
-    github: "#",
+    name: "PLUTOSPACE",
+    description: "A responsive web platform built with React for managing user interactions and content. Built a full-stack platform that digitizes company ops—think departments like sales, HR, branches, all managed digitally. Streamlined workflows, from creating teams to tracking everything online, turning traditional setups into seamless web-based systems. My role: core development and integration.",
+    tech: "React, Material UI",
+    // live: "#",
+    // github: "#",
   },
   {
     name: "Mazaways Delivery Website",
-    description: "A delivery service website with modern UI and responsive design.",
-    tech: "React, Bootstrap, CSS",
-    live: "#",
-    github: "#",
+    description: "A delivery service website with a modern UI and responsive design.Created a dual-sided delivery app—drivers sign up on one portal to grab gigs, customers on the other to request rides or pickups. Real-time matching, user-friendly sign-ups, and smooth ordering flow. I handled the frontend logic.",
+    tech: "React, Material UI",
+    // live: "#",
+    // github: "#",
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" style={{ padding: "3rem 2rem" }}>
-      <h2>Projects</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "20px" }}>
-        {projects.map(project => (
-          <div key={project.name} style={{ border: "1px solid #ccc", padding: "1rem", borderRadius: "10px" }}>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <p><strong>Tech:</strong> {project.tech}</p>
-            <a href={project.live} target="_blank">Live</a> |{" "}
-            <a href={project.github} target="_blank">GitHub</a>
-          </div>
+    <Container id="projects" sx={{ py: 10 }}>
+      <Typography variant="h4" fontWeight="bold" gutterBottom>
+        Projects
+      </Typography>
+      <Grid container spacing={3}>
+        {projects.map((project) => (
+          <Grid item xs={12} md={6} key={project.name}>
+            <motion.div whileHover={{ y: -5 }}>
+              <Card elevation={3}>
+                <CardContent>
+                  <Typography variant="h6" fontWeight="bold">
+                    {project.name}
+                  </Typography>
+                  <Typography color="text.secondary" sx={{ my: 1 }}>
+                    {project.description}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    <strong>Tech:</strong> {project.tech}
+                  </Typography>
+                </CardContent>
+                {/* <CardActions>
+                  <Button size="small" href={project.live} target="_blank">
+                    Live
+                  </Button>
+                  {project.github && (
+                    <Button size="small" href={project.github} target="_blank">
+                      GitHub
+                    </Button>
+                  )}
+                </CardActions> */}
+              </Card>
+            </motion.div>
+          </Grid>
         ))}
-      </div>
-    </section>
+      </Grid>
+    </Container>
   );
 }

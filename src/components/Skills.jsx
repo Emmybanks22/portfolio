@@ -1,16 +1,31 @@
+import { Container, Typography, Chip, Stack } from "@mui/material";
+import { motion } from "framer-motion";
+
 export default function Skills() {
-  const skills = ["React", "JavaScript", "HTML", "CSS", "Bootstrap", "Material UI", "Git", "GitHub"];
+  const skills = [
+    "React",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Material UI",
+    "Bootstrap",
+    "Git",
+    "GitHub",
+    "Responsive Design",
+  ];
 
   return (
-    <section id="skills" style={{ padding: "3rem 2rem" }}>
-      <h2>Skills</h2>
-      <ul style={{ display: "flex", flexWrap: "wrap", gap: "10px", listStyle: "none", padding: 0 }}>
-        {skills.map(skill => (
-          <li key={skill} style={{ border: "1px solid #ccc", padding: "8px 12px", borderRadius: "8px" }}>
-            {skill}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Container id="skills" sx={{ py: 10 }}>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}>
+        <Typography variant="h4" fontWeight="bold" gutterBottom>
+          Skills
+        </Typography>
+        <Stack direction="row" spacing={1} flexWrap="wrap">
+          {skills.map((skill) => (
+            <Chip key={skill} label={skill} sx={{ mb: 1 }} />
+          ))}
+        </Stack>
+      </motion.div>
+    </Container>
   );
 }
